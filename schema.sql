@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS content (
+  key TEXT PRIMARY KEY NOT NULL,
+  data TEXT NOT NULL,
+  revision INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS analytics (
+  day TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  game_id TEXT NOT NULL DEFAULT '',
+  total INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, kind, game_id)
+);
